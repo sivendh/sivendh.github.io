@@ -6,6 +6,38 @@
     <meta name="google-site-verification" content="Py7r5v49tnvv6v2DankhDeFWiO9HLc08RW4iFW2pjs8" />
     <meta name="description" content="{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}">
     <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+    {% set meta_title = config.title %}
+    {% if page is defined and page.title %}
+        {% set meta_title = config.title ~ " | " ~ page.title %}
+    {% elif section is defined and section.title %}
+        {% set meta_title = config.title ~ " | " ~ section.title %}
+    {% endif %}
+    {% set meta_description = config.description %}
+    {% if page is defined and page.description %}
+        {% set meta_description = page.description %}
+    {% elif section is defined and section.description %}
+        {% set meta_description = section.description %}
+    {% endif %}
+    <link rel="canonical" href="{{ current_url | default(value=config.base_url) | safe }}">
+    <meta property="og:title" content="{{ meta_title }}">
+    <meta property="og:description" content="{{ meta_description }}">
+    <meta property="og:url" content="{{ current_url | default(value=config.base_url) | safe }}">
+    <meta property="og:type" content="{% if page is defined %}article{% else %}website{% endif %}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ meta_title }}">
+    <meta name="twitter:description" content="{{ meta_description }}">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sivendh K B",
+      "alternateName": "sivendh",
+      "url": "https://sivendh.github.io/",
+      "sameAs": [
+        "https://github.com/sivendh"
+      ]
+    }
+    </script>
     {% block extra_head %}
     <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
     {% endblock extra_head %}

@@ -7,8 +7,8 @@ compile_sass = true
 # Whether to build a search index to be used later on by a JavaScript library
 build_search_index = false
 
-title = "Sivendh K B"
-description = ""
+title = "Sivendh K B (sivendh)"
+description = "Sivendh K B (sivendh) — personal website, projects, and blog."
 
 taxonomies = [
     { name = "categories" },
